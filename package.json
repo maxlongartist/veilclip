@@ -1,0 +1,18 @@
+{
+  "name": "veilclip",
+  "version": "0.1.0",
+  "description": "Local redaction for logs and messages",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "tailwindcss -i style.css -o extension/ui.css --minify",
+    "browser": "node tests/browser.js"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}

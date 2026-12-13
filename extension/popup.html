@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Veilclip</title><link rel="stylesheet" href="ui.css"><script type="module" src="popup.js"></script></head>
+<body class="w-100 bg-stone-50 text-sm text-stone-900 antialiased">
+<header class="flex items-center justify-between px-5 py-4 border-b border-stone-200">
+<div class="flex items-center gap-2 text-lg font-bold"><img src="48.png" class="size-8" alt="">Veilclip</div>
+<span class="flex items-center gap-1.5 text-xs text-teal-800 font-medium"><svg class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>On this device</span>
+</header>
+<main class="px-5 py-4">
+<h1 id="title" class="text-2xl font-semibold text-balance">Redact before sharing</h1>
+<p id="guide" class="mt-1 text-stone-600 text-pretty leading-5">Paste a log, message or AI prompt here. Review the suggested changes before you copy.</p>
+<div class="mt-4 mb-2 flex items-center justify-between">
+<span id="label" class="font-semibold">Original text</span>
+<button id="example" class="text-teal-800 hover:underline">Try an example</button>
+<button id="clear" hidden class="text-stone-600 hover:underline">Start over</button>
+</div>
+<div class="rounded-xl bg-white border border-stone-300 focus-within:border-teal-700 shadow-sm overflow-hidden">
+<textarea autofocus aria-labelledby="label" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" id="source" class="block resize-none w-full h-32 p-3 font-mono text-sm leading-6 focus-visible:outline-none" placeholder="Paste text here…"></textarea>
+<pre id="preview" hidden tabindex="0" aria-labelledby="label" class="h-44 overflow-auto p-3 whitespace-pre-wrap break-all text-sm leading-6"></pre>
+<div class="flex justify-between px-3 py-2 bg-stone-50 text-stone-600 text-xs border-t border-stone-200 tabular-nums"><span id="count">0 characters</span><span>Plain text</span></div>
+</div>
+<label id="custom" class="mt-3 block"><span class="text-xs font-semibold">Also hide <span class="font-normal text-stone-600">· Optional, comma-separated</span></span>
+<input id="terms" type="text" spellcheck="false" autocomplete="off" autocorrect="off" class="mt-1 w-full border border-stone-300 rounded-lg bg-white px-3 py-2" placeholder="Names, projects or other private terms"></label>
+<div id="details" class="mt-3 text-xs leading-5 text-stone-600 text-pretty">Checks for credentials, emails, phone numbers, local usernames, IPv4 and wallet addresses.</div>
+<button id="action" disabled class="w-full mt-4 py-3 bg-teal-800 hover:bg-teal-900 text-white">Review redactions</button>
+<p id="notice" role="status" class="mt-3 text-center text-xs text-stone-600 text-pretty">Only text entered here is checked. No page access.</p>
+</main></body></html>

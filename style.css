@@ -1,0 +1,9 @@
+@import "tailwindcss" source(none);
+@source "./extension/popup.html";
+@source "./extension/popup.js";
+@layer base {
+  button { @apply cursor-pointer rounded-lg font-semibold disabled:cursor-default disabled:opacity-45; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-teal-700; }
+  mark { @apply rounded bg-teal-100 text-teal-950; }
+  [hidden] {display:none!important}
+}
