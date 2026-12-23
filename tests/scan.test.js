@@ -48,3 +48,32 @@ test('manifest does not request access',()=>{
   for(const key of ['permissions','host_permissions','content_scripts','background','optional_permissions']) assert.equal(m[key],undefined)
   assert.match(m.content_security_policy.extension_pages,/connect-src 'none'/)
 })
+test('limit boundaries accept the documented maximum',()=>{
+  const result=scan('a'.repeat(LIMIT))
+  assert.equal(result.total,0)
+  assert.equal(result.output.length,LIMIT)
+  assert.doesNotThrow(()=>scan('abc','a,b,c,d,e,f,g,h'))
+  assert.throws(()=>scan('abc','a,b,c,d,e,f,g,h,i'),/Use up to 8 terms and 200 characters/)
+  assert.throws(()=>scan('abc','a'.repeat(200)+','),/Use up to 8 terms and 200 characters/)
+  assert.throws(()=>scan('a'.repeat(LIMIT+1)),/Paste between 1 and 100,000 characters/)
+})
+test('custom terms with regex metacharacters are literal',()=>{
+  const literal='[a+b] (x) \\d $1 ^.*?'
+  assert.equal(scan(literal,literal).output,'[CUSTOM 1]')
+  assert.equal(scan('A+B aab','a+b').output,'[CUSTOM 1] aab')
+})
+test('credential assignment stops before CRLF and preserves the next line',()=>{
+  const result=scan('password = example words\r\nnext line')
+  assert.equal(result.total,1)
+  assert.equal(result.output,'password = [CREDENTIAL 1]\r\nnext line')
+})
+test('overlapping custom and built-in spans merge into one mask',()=>{
+  const result=scan('user name: demo@example.invalid','demo@example.invalid')
+  assert.equal(result.total,1)
+  assert.equal(result.output,'user name: [EMAIL 1]')
+})
+test('match limit counts merged spans and rejects more than 2000',()=>{
+  const hits='192.0.2.1 '.repeat(2000)
+  assert.equal(scan(hits).total,2000)
+  assert.throws(()=>scan('192.0.2.1 '.repeat(2001)),/Too many matches/)
+})
